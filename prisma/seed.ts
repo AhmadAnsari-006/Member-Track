@@ -1,16 +1,11 @@
 import { PrismaClient, Role } from '@prisma/client'
-import * as argon2 from 'argon2'
+import bcrypt from 'bcryptjs'
 
 const prisma = new PrismaClient()
 
 async function main() {
   // Create initial admin user
-  const adminPassword = await argon2.hash('ChangeMe123!', {
-    type: argon2.argon2id,
-    memoryCost: 65536,
-    timeCost: 3,
-    parallelism: 4,
-  })
+  const adminPassword = await bcrypt.hash('ChangeMe123!', 12)
 
   const admin = await prisma.user.upsert({
     where: { email: 'admin@aiesecbhopal.org' },

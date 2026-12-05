@@ -1,4 +1,8 @@
-export default function HomePage() {
+import { requireSession } from '@/lib/guards'
+
+export default async function HomePage() {
+  await requireSession()
+
   return (
     <div>
       <h1 className="text-4xl font-bold text-white mb-8">AIESEC in Bhopal</h1>

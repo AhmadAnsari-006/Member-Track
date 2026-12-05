@@ -1,3 +1,4 @@
+import { requireSession } from '@/lib/guards'
 export default function HistoryPage() {
   return (
     <div>
