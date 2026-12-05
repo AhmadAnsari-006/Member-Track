@@ -1,7 +1,7 @@
 'use client'
 
 import { SessionUser } from '@/types'
-import { destroySession } from '@/lib/auth'
+import { logoutAction } from '@/app/logout/actions'
 import { useRouter } from 'next/navigation'
 
 interface HeaderProps {
@@ -11,10 +11,9 @@ interface HeaderProps {
 export function Header({ user }: HeaderProps) {
   const router = useRouter()
 
-  const handleLogout = async () => {
-    await destroySession()
-    router.push('/login')
-  }
+const handleLogout = async () => {
+  await logoutAction()
+}
 
   return (
     <header className="bg-my_eb_theme-navy-800 border-b border-my_eb_theme-teal-700 px-6 py-4">

@@ -1,5 +1,5 @@
 # Chronicles: Infinity - Setup Requirements
-
+#new password: Ahmad@iGV27.28
 ## System Requirements
 
 - Node.js 18 or higher

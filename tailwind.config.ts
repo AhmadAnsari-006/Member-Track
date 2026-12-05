@@ -44,7 +44,7 @@ const config: Config = {
       },
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-        'cosmic-gradient': 'linear-gradient(135deg, #0a1628 0%, #162850 50%, #1e1b4b 100%)',
+        'cosmic-gradient': 'linear-gradient(45deg, rgba(10, 15, 44, 0),rgba(27, 27, 75, 0.25),rgba(75, 46, 131, 0.45),rgba(58, 79, 163, 0.6),rgba(242, 169, 59, 0.75),rgba(15, 76, 92, 0.88),#08141f   )',
         'sidebar-gradient': 'linear-gradient(180deg, #0f1f3d 0%, #0a1628 100%)',
       },
     },
