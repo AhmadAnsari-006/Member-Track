@@ -1,0 +1,144 @@
+# Chronicles: Infinity - Setup Requirements
+
+## System Requirements
+
+- Node.js 18 or higher
+- npm 9 or higher (or yarn 1.22+)
+- PostgreSQL 12 or higher
+- Git (for cloning the repository)
+
+## Installation Steps
+
+### 1. Clone the Repository
+```bash
+git clone <repository-url>
+cd Member-Track
+```
+
+### 2. Install Node.js Dependencies
+```bash
+npm install
+```
+
+This will install all required packages from package.json:
+- next (Next.js framework)
+- react, react-dom (React library)
+- @prisma/client, prisma (Database ORM)
+- argon2 (Password hashing)
+- otplib (TOTP 2FA)
+- zod (Input validation)
+- lucide-react (Icons)
+- tailwindcss, postcss, autoprefixer (Styling)
+- typescript, @types/* (TypeScript support)
+
+### 3. Set Up PostgreSQL Database
+
+Create a PostgreSQL database:
+```sql
+CREATE DATABASE chronicles_infinity;
+```
+
+### 4. Configure Environment Variables
+
+Copy the example environment file:
+```bash
+cp .env.example .env
+```
+
+Edit .env with your values:
+```
+DATABASE_URL="postgresql://username:password@localhost:5432/chronicles_infinity?schema=public"
+SESSION_SECRET="your-random-session-secret-here"
+NEXT_PUBLIC_APP_URL="http://localhost:3000"
+NODE_ENV="development"
+```
+
+Generate a secure SESSION_SECRET:
+```bash
+openssl rand -base64 32
+```
+
+### 5. Initialize Database
+
+Generate Prisma client:
+```bash
+npx prisma generate
+```
+
+Push database schema:
+```bash
+npx prisma db push
+```
+
+### 6. Seed Initial Admin User
+
+```bash
+npx prisma db seed
+```
+
+This creates:
+- Email: admin@aiesecbhopal.org
+- Password: ChangeMe123!
+- Role: ADMIN
+- Force password change: true
+
+### 7. Start Development Server
+
+```bash
+npm run dev
+```
+
+Open http://localhost:3000 in your browser.
+
+## Quick Start Commands
+
+```bash
+# Install dependencies
+npm install
+
+# Generate Prisma client
+npx prisma generate
+
+# Push database schema
+npx prisma db push
+
+# Seed database
+npx prisma db seed
+
+# Run development server
+npm run dev
+
+# Build for production
+npm run build
+
+# Start production server
+npm start
+```
+
+## Troubleshooting
+
+### Node.js Version Issues
+Ensure you have Node.js 18+:
+```bash
+node --version
+```
+
+### PostgreSQL Connection Issues
+- Verify PostgreSQL is running
+- Check DATABASE_URL in .env
+- Ensure database user has proper permissions
+
+### Prisma Issues
+```bash
+npx prisma generate
+npx prisma db push
+```
+
+### Port Already in Use
+If port 3000 is in use, either:
+- Stop the process using port 3000
+- Or specify a different port: `npm run dev -- -p 3001`
+
+## Production Deployment
+
+See README.md for Vercel deployment instructions.

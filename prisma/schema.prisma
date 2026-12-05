@@ -1,0 +1,81 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  HEAD
+  MB
+  GB
+}
+
+enum AuditAction {
+  LOGIN_SUCCESS
+  LOGIN_FAILURE
+  USER_CREATED
+  ROLE_CHANGED
+  PASSWORD_RESET
+  PASSWORD_CHANGED
+  USER_DEACTIVATED
+  USER_ACTIVATED
+  ADMIN_GRANTED
+  ADMIN_REVOKED
+  PERMISSION_DENIED
+}
+
+model User {
+  id                   String    @id @default(cuid())
+  email                String    @unique
+  passwordHash         String
+  role                 Role      @default(GB)
+  isActive             Boolean   @default(true)
+  forcePasswordChange  Boolean   @default(true)
+  totpSecret           String?   @unique
+  totpEnabled          Boolean   @default(false)
+  name                 String
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+  lastLoginAt          DateTime?
+  sessions             Session[]
+  auditLogs            AuditLog[]
+  auditLogsAsActor     AuditLog[] @relation("ActorLogs")
+
+  @@index([email])
+  @@index([role])
+  @@index([isActive])
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  userId    String
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([token])
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model AuditLog {
+  id         String      @id @default(cuid())
+  userId     String
+  actorId    String?
+  action     AuditAction
+  details    String?
+  ipAddress  String?
+  timestamp  DateTime    @default(now())
+  user       User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  actor      User?       @relation("ActorLogs", fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([actorId])
+  @@index([action])
+  @@index([timestamp])
+}
