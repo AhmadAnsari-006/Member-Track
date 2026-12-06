@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { updateUser } from '../../../admin/users/actions'
+import { updateUser } from '@/app/admin/users/actions'
 
 export async function PATCH(
   request: Request,

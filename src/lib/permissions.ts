@@ -12,7 +12,7 @@ export const permissions = {
 }
 
 export function hasPermission(section: string, role: Role, requiredPermission: Permission): boolean {
-  const sectionPerms = permissions[section]
+  const sectionPerms = (permissions as Record<string, Partial<Record<Role, Permission>>>)[section]
 
   if (!sectionPerms) {
     return false
