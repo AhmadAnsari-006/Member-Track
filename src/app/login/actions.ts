@@ -71,6 +71,35 @@ export async function login(data: LoginInput) {
     return { success: false, error: 'Invalid credentials' }
   }
 
+  // Account verification gate (checked only after the password is correct,
+  // so account status is never revealed to someone guessing passwords).
+  // Self-signed-up accounts are PENDING until an ADMIN or HEAD approves them.
+  if (user.status === 'PENDING') {
+    await logAudit({
+      userId: user.id,
+      action: AuditAction.LOGIN_FAILURE,
+      details: 'Account awaiting verification',
+      ipAddress,
+    })
+    return {
+      success: false,
+      error: 'Your account is awaiting verification by an Admin or Head. You will be able to sign in once it is approved.',
+    }
+  }
+
+  if (user.status === 'REJECTED') {
+    await logAudit({
+      userId: user.id,
+      action: AuditAction.LOGIN_FAILURE,
+      details: 'Account rejected',
+      ipAddress,
+    })
+    return {
+      success: false,
+      error: 'Your account request was rejected. Please contact an Admin or Head.',
+    }
+  }
+
   // Check TOTP if enabled
   if (user.totpEnabled) {
     if (!totpCode) {

@@ -7,6 +7,7 @@ import { logAudit, logPermissionDenied } from '@/lib/audit'
 import { createUserSchema, updateUserSchema, resetPasswordSchema } from '@/lib/validation'
 import { AuditAction, Role } from '@prisma/client'
 import { headers } from 'next/headers'
+import { revalidatePath } from 'next/cache'
 
 export async function getUsers() {
   const session = await getSession()
@@ -20,6 +21,7 @@ export async function getUsers() {
       email: true,
       name: true,
       role: true,
+      status: true,
       isActive: true,
       forcePasswordChange: true,
       totpEnabled: true,
@@ -46,7 +48,7 @@ export async function createUser(data: { email: string; name: string; role: stri
 
   const validationResult = createUserSchema.safeParse(data)
   if (!validationResult.success) {
-    return { success: false, error: 'Invalid input' }
+    return { success: false, error: validationResult.error.errors[0]?.message ?? 'Invalid input' }
   }
 
   const { email, name, role, password } = validationResult.data
@@ -145,6 +147,12 @@ export async function updateUser(userId: string, data: { name?: string; role?: s
     data: updates,
   })
 
+  // The header shows the signed-in user's name from the (app) layout.
+  // If this edited user is the signed-in user, revalidate the layout so
+  // the header name updates immediately (the name itself is read fresh
+  // from the DB on every getSession() call — it is not stored in a cookie).
+  revalidatePath('/', 'layout')
+
   // Log action
   await logAudit({
     userId,
@@ -174,7 +182,7 @@ export async function resetUserPassword(userId: string, data: { newPassword: str
 
   const validationResult = resetPasswordSchema.safeParse(data)
   if (!validationResult.success) {
-    return { success: false, error: 'Invalid input' }
+    return { success: false, error: validationResult.error.errors[0]?.message ?? 'Invalid input' }
   }
 
   const { newPassword } = validationResult.data

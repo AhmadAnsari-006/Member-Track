@@ -1,7 +1,8 @@
 'use client'
 
 import { useState } from 'react'
-import { createUser } from '@/app/admin/users/actions'
+import { createUser } from '@/app/(app)/admin/users/actions'
+import { PasswordInput } from '@/components/auth/PasswordInput'
 
 interface CreateUserModalProps {
   onClose: () => void
@@ -36,8 +37,8 @@ export function CreateUserModal({ onClose }: CreateUserModalProps) {
   }
 
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-      <div className="bg-my_eb_theme-navy-800 rounded-lg border border-my_eb_theme-teal-700 p-6 w-full max-w-md">
+    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4 overflow-y-auto">
+      <div className="skeuo-panel p-6 w-full max-w-md max-h-[90vh] overflow-y-auto my-auto">
         <h2 className="text-2xl font-bold text-white mb-6">Create User</h2>
 
         {error && (
@@ -56,7 +57,7 @@ export function CreateUserModal({ onClose }: CreateUserModalProps) {
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full px-4 py-2 bg-my_eb_theme-navy-900 border border-my_eb_theme-teal-700 rounded focus:outline-none focus:ring-2 focus:ring-my_eb_theme-gold-500 text-white"
+              className="skeuo-input"
               required
             />
           </div>
@@ -70,7 +71,7 @@ export function CreateUserModal({ onClose }: CreateUserModalProps) {
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-4 py-2 bg-my_eb_theme-navy-900 border border-my_eb_theme-teal-700 rounded focus:outline-none focus:ring-2 focus:ring-my_eb_theme-gold-500 text-white"
+              className="skeuo-input"
               required
             />
           </div>
@@ -83,7 +84,7 @@ export function CreateUserModal({ onClose }: CreateUserModalProps) {
               id="role"
               value={role}
               onChange={(e) => setRole(e.target.value)}
-              className="w-full px-4 py-2 bg-my_eb_theme-navy-900 border border-my_eb_theme-teal-700 rounded focus:outline-none focus:ring-2 focus:ring-my_eb_theme-gold-500 text-white"
+              className="skeuo-input"
               required
             >
               <option value="GB">GB</option>
@@ -94,32 +95,28 @@ export function CreateUserModal({ onClose }: CreateUserModalProps) {
           </div>
 
           <div>
-            <label htmlFor="password" className="block text-sm font-medium text-gray-300 mb-1">
-              Password
-            </label>
-            <input
+            <PasswordInput
               id="password"
-              type="password"
+              label="Password"
               value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-4 py-2 bg-my_eb_theme-navy-900 border border-my_eb_theme-teal-700 rounded focus:outline-none focus:ring-2 focus:ring-my_eb_theme-gold-500 text-white"
-              required
+              onChange={setPassword}
+              autoComplete="new-password"
             />
-            <p className="text-xs text-gray-500 mt-1">Must be at least 12 characters</p>
+            <p className="text-xs text-gray-500 mt-1">At least 6 characters — letters plus numbers or special characters (@#$%)</p>
           </div>
 
           <div className="flex gap-4 pt-4">
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 py-2 bg-gray-700 text-white rounded hover:bg-gray-600 transition-colors"
+              className="skeuo-btn skeuo-btn-quiet flex-1 py-2"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={loading}
-              className="flex-1 py-2 bg-my_eb_theme-gold-500 text-my_eb_theme-navy-900 font-semibold rounded hover:bg-my_eb_theme-gold-400 transition-colors disabled:opacity-50"
+              className="skeuo-btn skeuo-btn-gold flex-1 py-2"
             >
               {loading ? 'Creating...' : 'Create'}
             </button>

@@ -101,7 +101,7 @@ After logging in as ADMIN:
    - Name
    - Email
    - Role (GB, MB, HEAD, or ADMIN)
-   - Temporary password (min 12 characters)
+   - Temporary password (min 6 characters, letters plus numbers or special characters)
 4. The user will be forced to change their password on first login
 
 ## Role Permissions

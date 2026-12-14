@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { changePassword } from '@/app/change-password/actions'
+import { PasswordInput } from './PasswordInput'
 
 interface ChangePasswordFormProps {
   onSuccess: () => void
@@ -39,7 +40,7 @@ export function ChangePasswordForm({ onSuccess }: ChangePasswordFormProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="bg-my_eb_theme-navy-800/80 backdrop-blur-sm p-8 rounded-lg border border-my_eb_theme-teal-700 shadow-2xl">
+    <form onSubmit={handleSubmit} className="skeuo-panel p-8">
       {error && (
         <div className="mb-4 p-3 bg-red-900/30 border border-red-700 rounded text-red-300 text-sm">
           {error}
@@ -47,56 +48,37 @@ export function ChangePasswordForm({ onSuccess }: ChangePasswordFormProps) {
       )}
 
       <div className="space-y-4">
-        <div>
-          <label htmlFor="currentPassword" className="block text-sm font-medium text-gray-300 mb-1">
-            Current Password
-          </label>
-          <input
-            id="currentPassword"
-            type="password"
-            value={currentPassword}
-            onChange={(e) => setCurrentPassword(e.target.value)}
-            className="w-full px-4 py-2 bg-my_eb_theme-navy-900 border border-my_eb_theme-teal-700 rounded focus:outline-none focus:ring-2 focus:ring-my_eb_theme-gold-500 text-white placeholder-gray-500"
-            placeholder="••••••••"
-            required
-          />
-        </div>
+        <PasswordInput
+          id="currentPassword"
+          label="Current Password"
+          value={currentPassword}
+          onChange={setCurrentPassword}
+          autoComplete="current-password"
+        />
 
         <div>
-          <label htmlFor="newPassword" className="block text-sm font-medium text-gray-300 mb-1">
-            New Password
-          </label>
-          <input
+          <PasswordInput
             id="newPassword"
-            type="password"
+            label="New Password"
             value={newPassword}
-            onChange={(e) => setNewPassword(e.target.value)}
-            className="w-full px-4 py-2 bg-my_eb_theme-navy-900 border border-my_eb_theme-teal-700 rounded focus:outline-none focus:ring-2 focus:ring-my_eb_theme-gold-500 text-white placeholder-gray-500"
-            placeholder="••••••••"
-            required
+            onChange={setNewPassword}
+            autoComplete="new-password"
           />
-          <p className="text-xs text-gray-500 mt-1">Must be at least 12 characters</p>
+          <p className="text-xs text-gray-500 mt-1">At least 6 characters — letters plus numbers or special characters (@#$%)</p>
         </div>
 
-        <div>
-          <label htmlFor="confirmPassword" className="block text-sm font-medium text-gray-300 mb-1">
-            Confirm New Password
-          </label>
-          <input
-            id="confirmPassword"
-            type="password"
-            value={confirmPassword}
-            onChange={(e) => setConfirmPassword(e.target.value)}
-            className="w-full px-4 py-2 bg-my_eb_theme-navy-900 border border-my_eb_theme-teal-700 rounded focus:outline-none focus:ring-2 focus:ring-my_eb_theme-gold-500 text-white placeholder-gray-500"
-            placeholder="••••••••"
-            required
-          />
-        </div>
+        <PasswordInput
+          id="confirmPassword"
+          label="Confirm New Password"
+          value={confirmPassword}
+          onChange={setConfirmPassword}
+          autoComplete="new-password"
+        />
 
         <button
           type="submit"
           disabled={loading}
-          className="w-full py-3 bg-gradient-to-r from-my_eb_theme-violet-700 to-my_eb_theme-purple-700 text-white font-semibold rounded hover:from-my_eb_theme-violet-600 hover:to-my_eb_theme-purple-600 focus:outline-none focus:ring-2 focus:ring-my_eb_theme-gold-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+          className="skeuo-btn skeuo-btn-primary w-full py-3"
         >
           {loading ? 'Changing...' : 'Change Password'}
         </button>

@@ -5,7 +5,7 @@ This document verifies how each security requirement from the specification is m
 ## Password Security
 
 - [x] **Argon2 hashing**: Implemented in `src/lib/auth.ts` using `argon2` package with argon2id variant, memoryCost=65536, timeCost=3, parallelism=4
-- [x] **Minimum 12 character passwords**: Enforced in `validatePasswordStrength()` function in `src/lib/auth.ts`
+- [x] **Minimum 6 character passwords**: Enforced in `validatePasswordStrength()` function in `src/lib/auth.ts` and `passwordSchema` in `src/lib/validation.ts` (letters required, plus a number or a special character)
 - [x] **Block common passwords**: Implemented in `isCommonPassword()` function in `src/lib/auth.ts` with a list of common passwords
 - [x] **Password validation on change**: Zod schema in `src/lib/validation.ts` enforces minimum length, additional strength checks in auth.ts
 

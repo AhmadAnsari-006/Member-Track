@@ -8,8 +8,258 @@
   }
 }
 
+/*
+ * Skeuomorphic design system
+ * --------------------------
+ * Real-world material cues only: layered bevels (light edge on top, dark edge
+ * underneath), pressed/raised states, sunken inputs, stitched-panel borders.
+ * Raised = light inset on top + dark inset on bottom + drop shadow.
+ * Sunken/pressed = the reverse, so controls look physically pushed in.
+ */
+@layer components {
+  /* App backdrop: dark leather-like panel with a soft vignette */
+  .app-bg {
+    background:
+      radial-gradient(1200px 500px at 50% -10%, rgba(109, 40, 217, 0.22), transparent 60%),
+      radial-gradient(900px 420px at 85% 110%, rgba(19, 74, 94, 0.35), transparent 60%),
+      linear-gradient(180deg, #0d1c36 0%, #0a1628 55%, #070f1e 100%);
+  }
+
+  /* Brushed-metal header bar with a machined bottom edge */
+  .skeuo-header {
+    background: linear-gradient(180deg, #1d3260 0%, #162850 38%, #0f1f3d 72%, #0b1830 100%);
+    border-bottom: 1px solid #050b18;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.16),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.05),
+      0 10px 24px rgba(0, 0, 0, 0.55);
+  }
+
+  /* Raised panel / card */
+  .skeuo-panel {
+    background: linear-gradient(180deg, #182c52 0%, #10203e 55%, #0c1930 100%);
+    border: 1px solid #050b18;
+    border-radius: 0.75rem;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.55),
+      0 14px 30px rgba(0, 0, 0, 0.5);
+  }
+
+  /* Sidebar: darker inset well the navigation sits in */
+  .skeuo-sidebar {
+    background: linear-gradient(180deg, #0c1a33 0%, #081222 60%, #060d1a 100%);
+    border-right: 1px solid #050b18;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      inset -1px 0 0 rgba(255, 255, 255, 0.04),
+      12px 0 28px rgba(0, 0, 0, 0.45);
+  }
+
+  /* Light nameplate the (white-background) AIESEC logo sits on, unedited */
+  .logo-plate {
+    background: linear-gradient(180deg, #ffffff 0%, #eef1f6 70%, #dde3ec 100%);
+    border: 1px solid #0a1628;
+    border-radius: 0.5rem;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      inset 0 -2px 4px rgba(15, 31, 61, 0.18),
+      0 4px 10px rgba(0, 0, 0, 0.45);
+  }
+
+  /* Black plate the (black-background) Chronicles logo sits on, unedited */
+  .logo-plate-dark {
+    background: #000;
+    border: 1px solid #050b18;
+    border-radius: 0.5rem;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.12),
+      0 4px 10px rgba(0, 0, 0, 0.45);
+  }
+
+  /* Raised buttons: pressable, bevelled */
+  .skeuo-btn {
+    @apply font-semibold rounded-lg transition-all duration-150;
+    border: 1px solid rgba(0, 0, 0, 0.65);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.28),
+      inset 0 -2px 3px rgba(0, 0, 0, 0.35),
+      0 4px 8px rgba(0, 0, 0, 0.45);
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.45);
+  }
+  .skeuo-btn:hover:not(:disabled) {
+    filter: brightness(1.12);
+  }
+  .skeuo-btn:active:not(:disabled) {
+    transform: translateY(1px);
+    box-shadow:
+      inset 0 2px 5px rgba(0, 0, 0, 0.45),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+      0 1px 3px rgba(0, 0, 0, 0.5);
+  }
+  .skeuo-btn:disabled {
+    @apply opacity-50 cursor-not-allowed;
+  }
+  .skeuo-btn:focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.85);
+    outline-offset: 2px;
+  }
+
+  .skeuo-btn-primary {
+    background: linear-gradient(180deg, #7c3aed 0%, #5b21b6 52%, #4c1d95 100%);
+    color: #fff;
+  }
+  .skeuo-btn-gold {
+    background: linear-gradient(180deg, #f4dd93 0%, #e8c46a 52%, #c9a13f 100%);
+    color: #0a1628;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+  }
+  .skeuo-btn-quiet {
+    background: linear-gradient(180deg, #2b3d5f 0%, #1a5a72 55%, #134a5e 100%);
+    color: #fff;
+  }
+
+  /* Sunken inputs: carved into the panel */
+  .skeuo-input {
+    @apply w-full px-4 py-2 rounded-lg text-white placeholder-gray-500;
+    background: linear-gradient(180deg, #060d1a 0%, #081222 100%);
+    border: 1px solid #050b18;
+    box-shadow:
+      inset 0 2px 6px rgba(0, 0, 0, 0.75),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.07);
+  }
+  .skeuo-input:focus {
+    outline: none;
+    border-color: #000;
+    box-shadow:
+      inset 0 2px 6px rgba(0, 0, 0, 0.75),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.07),
+      0 0 0 2px rgba(232, 196, 106, 0.55);
+  }
+  select.skeuo-input option {
+    background: #0f1f3d;
+    color: #fff;
+  }
+
+  /* Sidebar navigation: raised keys; active = physically pressed in */
+  .skeuo-nav-link {
+    @apply flex items-center gap-3 px-4 py-3 rounded-lg text-gray-300;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(0, 0, 0, 0.18));
+    border: 1px solid rgba(0, 0, 0, 0.55);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.1),
+      0 3px 6px rgba(0, 0, 0, 0.35);
+    transition: filter 150ms ease, color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+  }
+  .skeuo-nav-link:hover {
+    filter: brightness(1.25);
+    color: #fff;
+  }
+  .skeuo-nav-link:active {
+    transform: translateY(1px);
+  }
+  .skeuo-nav-link-active {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.22));
+    color: #f0d98a;
+    box-shadow:
+      inset 0 2px 6px rgba(0, 0, 0, 0.6),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+  }
+  .skeuo-nav-link-active:hover {
+    filter: none;
+    color: #f0d98a;
+  }
+
+  /* Home quick-link cards */
+  .skeuo-card {
+    @apply block rounded-xl p-5;
+    background: linear-gradient(180deg, #1a2e55 0%, #101f3c 60%, #0c1830 100%);
+    border: 1px solid #050b18;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.55),
+      0 10px 20px rgba(0, 0, 0, 0.45);
+    transition: transform 180ms ease, filter 180ms ease, box-shadow 180ms ease;
+  }
+  .skeuo-card:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.14);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.18),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.55),
+      0 16px 28px rgba(0, 0, 0, 0.55);
+  }
+  .skeuo-card:active {
+    transform: translateY(-1px);
+  }
+}
+
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+}
+
+/* Page transition used by (app)/template.tsx */
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.page-enter {
+  /* `backwards`, NOT `both`: after the animation ends the element must have
+     no transform left. A lingering transform on an ancestor becomes the
+     containing block for `position: fixed` descendants, which breaks the
+     centring of admin <div> modals (they would offset from screen centre). */
+  animation: page-enter 0.35s ease-out backwards;
+}
+
+/* Sidebar items: expanding reveal, staggered via inline animationDelay */
+@keyframes nav-item-enter {
+  from {
+    opacity: 0;
+    transform: translateX(-16px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+.nav-item-enter {
+  animation: nav-item-enter 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+/* Subtle scrollbars to match the dark metal theme */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #1a5a72 #081222;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-track {
+  background: #081222;
+}
+*::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #2b3d5f, #134a5e);
+  border-radius: 8px;
+  border: 2px solid #081222;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter,
+  .nav-item-enter {
+    animation: none;
+  }
+  .skeuo-card,
+  .skeuo-btn,
+  .skeuo-nav-link {
+    transition: none;
   }
 }

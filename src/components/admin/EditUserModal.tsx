@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { updateUser } from '@/app/admin/users/actions'
+import { updateUser } from '@/app/(app)/admin/users/actions'
 
 interface User {
   id: string
@@ -44,8 +44,8 @@ export function EditUserModal({ user, onClose }: EditUserModalProps) {
   }
 
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-      <div className="bg-my_eb_theme-navy-800 rounded-lg border border-my_eb_theme-teal-700 p-6 w-full max-w-md">
+    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4 overflow-y-auto">
+      <div className="skeuo-panel p-6 w-full max-w-md max-h-[90vh] overflow-y-auto my-auto">
         <h2 className="text-2xl font-bold text-white mb-6">Edit User</h2>
 
         {error && (
@@ -64,7 +64,7 @@ export function EditUserModal({ user, onClose }: EditUserModalProps) {
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full px-4 py-2 bg-my_eb_theme-navy-900 border border-my_eb_theme-teal-700 rounded focus:outline-none focus:ring-2 focus:ring-my_eb_theme-gold-500 text-white"
+              className="skeuo-input"
               required
             />
           </div>
@@ -77,7 +77,7 @@ export function EditUserModal({ user, onClose }: EditUserModalProps) {
               id="role"
               value={role}
               onChange={(e) => setRole(e.target.value)}
-              className="w-full px-4 py-2 bg-my_eb_theme-navy-900 border border-my_eb_theme-teal-700 rounded focus:outline-none focus:ring-2 focus:ring-my_eb_theme-gold-500 text-white"
+              className="skeuo-input"
               required
             >
               <option value="GB">GB</option>
@@ -104,14 +104,14 @@ export function EditUserModal({ user, onClose }: EditUserModalProps) {
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 py-2 bg-gray-700 text-white rounded hover:bg-gray-600 transition-colors"
+              className="skeuo-btn skeuo-btn-quiet flex-1 py-2"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={loading}
-              className="flex-1 py-2 bg-my_eb_theme-gold-500 text-my_eb_theme-navy-900 font-semibold rounded hover:bg-my_eb_theme-gold-400 transition-colors disabled:opacity-50"
+              className="skeuo-btn skeuo-btn-gold flex-1 py-2"
             >
               {loading ? 'Updating...' : 'Update'}
             </button>

@@ -1,5 +1,16 @@
 import { z } from 'zod'
 
+// Password policy: at least 6 characters; letters required, plus a number
+// (alphanumeric) or a special character. Keep in sync with
+// validatePasswordStrength() in src/lib/auth.ts.
+export const passwordSchema = z
+  .string()
+  .min(6, 'Password must be at least 6 characters')
+  .regex(/[A-Za-z]/, 'Password must include letters')
+  .regex(/(\d|[^A-Za-z0-9])/, 'Password must include a number or a special character (e.g. @#$%)')
+
+export const PASSWORD_HINT = 'At least 6 characters — letters plus numbers or special characters (@#$%)'
+
 export const loginSchema = z.object({
   email: z.string().email('Invalid email address'),
   password: z.string().min(1, 'Password is required'),
@@ -8,7 +19,7 @@ export const loginSchema = z.object({
 
 export const changePasswordSchema = z.object({
   currentPassword: z.string().min(1, 'Current password is required'),
-  newPassword: z.string().min(12, 'Password must be at least 12 characters'),
+  newPassword: passwordSchema,
   confirmPassword: z.string().min(1, 'Please confirm your password'),
 }).refine((data) => data.newPassword === data.confirmPassword, {
   message: "Passwords don't match",
@@ -19,7 +30,7 @@ export const createUserSchema = z.object({
   email: z.string().email('Invalid email address'),
   name: z.string().min(1, 'Name is required'),
   role: z.enum(['ADMIN', 'HEAD', 'MB', 'GB']),
-  password: z.string().min(12, 'Password must be at least 12 characters'),
+  password: passwordSchema,
 })
 
 export const updateUserSchema = z.object({
@@ -29,7 +40,20 @@ export const updateUserSchema = z.object({
 })
 
 export const resetPasswordSchema = z.object({
-  newPassword: z.string().min(12, 'Password must be at least 12 characters'),
+  newPassword: passwordSchema,
+})
+
+// Self-signup: the account stays PENDING until an ADMIN or HEAD approves it.
+// Role is the requested role (ADMIN cannot be self-requested).
+export const signupSchema = z.object({
+  name: z.string().trim().min(1, 'Name is required'),
+  email: z.string().email('Invalid email address'),
+  role: z.enum(['GB', 'MB', 'HEAD']),
+  password: passwordSchema,
+  confirmPassword: z.string().min(1, 'Please confirm your password'),
+}).refine((data) => data.password === data.confirmPassword, {
+  message: "Passwords don't match",
+  path: ['confirmPassword'],
 })
 
 export const enableTOTPSchema = z.object({
@@ -41,6 +65,7 @@ export const verifyTOTPSchema = z.object({
 })
 
 export type LoginInput = z.infer<typeof loginSchema>
+export type SignupInput = z.infer<typeof signupSchema>
 export type ChangePasswordInput = z.infer<typeof changePasswordSchema>
 export type CreateUserInput = z.infer<typeof createUserSchema>
 export type UpdateUserInput = z.infer<typeof updateUserSchema>

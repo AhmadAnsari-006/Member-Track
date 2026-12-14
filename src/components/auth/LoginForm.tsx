@@ -1,7 +1,9 @@
 'use client'
 
 import { useState } from 'react'
+import Link from 'next/link'
 import { login } from '@/app/login/actions'
+import { PasswordInput } from './PasswordInput'
 
 interface LoginFormProps {
   onSuccess: () => void
@@ -44,9 +46,10 @@ export function LoginForm({ onSuccess, onForcePasswordChange }: LoginFormProps) 
   }
 
   return (
-    <form onSubmit={handleSubmit} className="bg-my_eb_theme-navy-800/80 backdrop-blur-sm p-8 rounded-lg border border-my_eb_theme-teal-700 shadow-2xl">
+    <form onSubmit={handleSubmit} className="skeuo-panel p-8">
       <h1 className="text-3xl font-bold text-center mb-2 text-white">Chronicles: Infinity</h1>
-      <p className="text-center text-gray-400 mb-8">AIESEC in Bhopal</p>
+      <p className="text-center text-my_eb_theme-gold-400 italic mb-1">That feeling of belongingness</p>
+      <p className="text-center text-gray-400 mb-8">AIESEC in Bhopal · iGV</p>
 
       {error && (
         <div className="mb-4 p-3 bg-red-900/30 border border-red-700 rounded text-red-300 text-sm">
@@ -64,26 +67,19 @@ export function LoginForm({ onSuccess, onForcePasswordChange }: LoginFormProps) 
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full px-4 py-2 bg-my_eb_theme-navy-900 border border-my_eb_theme-teal-700 rounded focus:outline-none focus:ring-2 focus:ring-my_eb_theme-gold-500 text-white placeholder-gray-500"
+            className="skeuo-input"
             placeholder="your@email.com"
             required
           />
         </div>
 
-        <div>
-          <label htmlFor="password" className="block text-sm font-medium text-gray-300 mb-1">
-            Password
-          </label>
-          <input
-            id="password"
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className="w-full px-4 py-2 bg-my_eb_theme-navy-900 border border-my_eb_theme-teal-700 rounded focus:outline-none focus:ring-2 focus:ring-my_eb_theme-gold-500 text-white placeholder-gray-500"
-            placeholder="••••••••"
-            required
-          />
-        </div>
+        <PasswordInput
+          id="password"
+          label="Password"
+          value={password}
+          onChange={setPassword}
+          autoComplete="current-password"
+        />
 
         {requiresTOTP && (
           <div>
@@ -95,7 +91,7 @@ export function LoginForm({ onSuccess, onForcePasswordChange }: LoginFormProps) 
               type="text"
               value={totpCode}
               onChange={(e) => setTotpCode(e.target.value)}
-              className="w-full px-4 py-2 bg-my_eb_theme-navy-900 border border-my_eb_theme-teal-700 rounded focus:outline-none focus:ring-2 focus:ring-my_eb_theme-gold-500 text-white placeholder-gray-500"
+              className="skeuo-input"
               placeholder="123456"
               maxLength={6}
             />
@@ -105,10 +101,17 @@ export function LoginForm({ onSuccess, onForcePasswordChange }: LoginFormProps) 
         <button
           type="submit"
           disabled={loading}
-          className="w-full py-3 bg-gradient-to-r from-my_eb_theme-violet-700 to-my_eb_theme-purple-700 text-white font-semibold rounded hover:from-my_eb_theme-violet-600 hover:to-my_eb_theme-purple-600 focus:outline-none focus:ring-2 focus:ring-my_eb_theme-gold-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+          className="skeuo-btn skeuo-btn-primary w-full py-3"
         >
           {loading ? 'Signing in...' : 'Sign In'}
         </button>
+
+        <p className="text-center text-sm text-gray-400">
+          Don’t have an account?{' '}
+          <Link href="/signup" className="font-semibold text-my_eb_theme-gold-400 hover:text-my_eb_theme-gold-300 hover:underline">
+            Sign up
+          </Link>
+        </p>
       </div>
     </form>
   )

@@ -14,7 +14,7 @@ export async function changePassword(data: ChangePasswordInput) {
   // Validate input
   const validationResult = changePasswordSchema.safeParse(data)
   if (!validationResult.success) {
-    return { success: false, error: 'Invalid input' }
+    return { success: false, error: validationResult.error.errors[0]?.message ?? 'Invalid input' }
   }
 
   const { currentPassword, newPassword, confirmPassword } = validationResult.data

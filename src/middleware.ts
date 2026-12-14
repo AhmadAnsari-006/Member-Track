@@ -6,8 +6,9 @@ const SESSION_COOKIE_NAME = 'session'
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl
 
-  // Login page is public
-  if (pathname.startsWith('/login')) {
+  // Login and signup pages are public (signup creates a PENDING account
+  // that still cannot sign in until an ADMIN or HEAD approves it)
+  if (pathname.startsWith('/login') || pathname.startsWith('/signup')) {
     return NextResponse.next()
   }
 

@@ -2,6 +2,8 @@
 
 import { useRouter } from 'next/navigation'
 import { ChangePasswordForm } from '@/components/auth/ChangePasswordForm'
+import { AiesecLogo } from '@/components/AiesecLogo'
+import { BRAND } from '@/lib/branding'
 
 export default function ChangePasswordPage() {
   const router = useRouter()
@@ -11,10 +13,17 @@ export default function ChangePasswordPage() {
   }
 
   return (
-    <div className="min-h-screen bg-cosmic-gradient flex items-center justify-center p-4">
+    <div className="app-bg flex min-h-screen items-center justify-center p-4">
       <div className="w-full max-w-md">
-        <h1 className="text-3xl font-bold text-center mb-2 text-white">Change Password</h1>
-        <p className="text-center text-gray-400 mb-8">You must change your password to continue</p>
+        {/* Pre-home auth screen: AIESEC plate only, no Chronicles home button */}
+        <div className="mb-6 flex justify-center">
+          <AiesecLogo className="w-56 max-w-full" />
+        </div>
+        <h1 className="mb-2 text-center text-3xl font-bold text-white">Change Password</h1>
+        <p className="mb-2 text-center text-gray-400">You must change your password to continue</p>
+        <p className="mb-8 text-center text-sm italic text-my_eb_theme-gold-400">
+          {BRAND.tagline} — {BRAND.org} · {BRAND.department}
+        </p>
 
         <ChangePasswordForm onSuccess={handleSuccess} />
       </div>

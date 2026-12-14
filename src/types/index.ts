@@ -1,5 +1,5 @@
-import { Role } from '@prisma/client'
-export type { Role }
+import { Role, AccountStatus } from '@prisma/client'
+export type { Role, AccountStatus }
 
 export type Permission = 'view' | 'edit'
 
@@ -19,6 +19,7 @@ export interface SessionUser {
   email: string
   name: string
   role: Role
+  status: AccountStatus
   forcePasswordChange: boolean
   totpEnabled: boolean
 }

@@ -74,6 +74,7 @@ export async function getSession(): Promise<SessionUser | null> {
     email: session.user.email,
     name: session.user.name,
     role: session.user.role,
+    status: session.user.status,
     forcePasswordChange: session.user.forcePasswordChange,
     totpEnabled: session.user.totpEnabled,
   }
@@ -116,8 +117,16 @@ export function isCommonPassword(password: string): boolean {
 }
 
 export function validatePasswordStrength(password: string): { valid: boolean; error?: string } {
-  if (password.length < 12) {
-    return { valid: false, error: 'Password must be at least 12 characters long' }
+  if (password.length < 6) {
+    return { valid: false, error: 'Password must be at least 6 characters long' }
+  }
+
+  // Letters are required, plus a number (alphanumeric) or a special character
+  if (!/[A-Za-z]/.test(password)) {
+    return { valid: false, error: 'Password must include letters' }
+  }
+  if (!/\d/.test(password) && !/[^A-Za-z0-9]/.test(password)) {
+    return { valid: false, error: 'Password must include a number or a special character (e.g. @#$%)' }
   }
 
   if (isCommonPassword(password)) {

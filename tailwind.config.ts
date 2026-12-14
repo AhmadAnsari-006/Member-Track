@@ -47,6 +47,16 @@ const config: Config = {
         'cosmic-gradient': 'linear-gradient(45deg, rgba(10, 15, 44, 0),rgba(27, 27, 75, 0.25),rgba(75, 46, 131, 0.45),rgba(58, 79, 163, 0.6),rgba(242, 169, 59, 0.75),rgba(15, 76, 92, 0.88),#08141f   )',
         'sidebar-gradient': 'linear-gradient(180deg, #0f1f3d 0%, #0a1628 100%)',
       },
+      keyframes: {
+        glitter: {
+          "0%":   { opacity: "1", transform: "translate(-50%, -50%) scale(1)" },
+          "70%":  { opacity: "1" },
+          "100%": { opacity: "0", transform: "translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.2)" },
+        },
+      },
+      animation: {
+        glitter: "glitter 0.9s ease-out forwards",
+      },
     },
   },
   plugins: [],
